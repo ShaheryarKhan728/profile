@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaheryar Khan · .NET backend engineer</title>
+<meta name="description" content=".NET engineer who builds identity, tracing and payment systems for platforms with six-figure user bases. Open to roles in the EU, UK, Gulf and Malaysia, or remote, with relocation.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Shaheryar Khan · .NET backend engineer">
+<meta property="og:description" content="Identity, tracing and payment systems in C#, ASP.NET Core and Azure.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232433d1'/%3E%3Ccircle cx='46' cy='18' r='7' fill='%23ff5a36'/%3E%3Ctext x='12' y='48' font-family='Arial' font-weight='900' font-size='30' fill='white'%3ESK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Noto+Nastaliq+Urdu:wght@400..700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav band-deep">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">Shaheryar Khan</a>
+    <nav aria-label="Sections">
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero band-cobalt" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy rise">
+      <p class="eyebrow">Backend engineer · C# · .NET · Azure</p>
+      <h1>Shaheryar Khan</h1>
+      <p class="hero-role">.NET engineer who builds identity, tracing and payment systems for platforms with six-figure user bases.</p>
+      <p class="hero-sub">About four years with C#, ASP.NET Core and Azure. Based in Pakistan and open to roles in the EU, UK, Gulf and Malaysia, or remote, with relocation.</p>
+      <div class="actions">
+        <a class="btn btn-hot" href="#contact">Get in touch</a>
+        <span class="btn btn-line is-pending" aria-disabled="true">Download CV <span class="todo">to add</span></span>
+        <a class="btn btn-line" href="https://github.com/ShaheryarKhan728" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <figure class="hero-visual">
+      <canvas id="sphere" role="img" aria-label="A rotating sphere of eleven connected services: gateway, identity, declarations, tariff, duty engine, ledger, payments, notify, audit, search and reports. Orange pulses travel between them."></canvas>
+      <figcaption>A request travelling through a set of services. Drag to turn it.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- FIGURES -->
+<section class="figures band-deep" aria-label="Key figures">
+  <ul class="wrap fig-grid">
+    <li class="fig rise"><strong>150K+</strong><span>users on the government trade platform</span></li>
+    <li class="fig rise"><strong>10+</strong><span>microservices traced end to end with OpenTelemetry</span></li>
+    <li class="fig rise"><strong>40%</strong><span>shorter time to resolve production incidents</span></li>
+    <li class="fig rise"><strong>AZ-204</strong><span>Microsoft certified Azure developer</span></li>
+  </ul>
+</section>
+
+<!-- WORK -->
+<section class="work band-white" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <header class="section-head rise">
+      <p class="eyebrow">Selected work</p>
+      <h2 id="work-h">A national government trade platform</h2>
+      <p class="lede">Traders file declarations, pay duties and track shipments on it. My work there is mostly backend: how people sign in, how requests are traced, and how duties are calculated and paid.</p>
+    </header>
+
+    <!-- a. Observability -->
+    <article class="case rise">
+      <div class="case-copy">
+        <p class="case-tag">Observability</p>
+        <h3>Making 10+ microservices explain themselves</h3>
+        <p>Rolled out OpenTelemetry so each request carries one trace from the gateway to the database. Traces, metrics and logs share one request id, so an incident starts with a single search instead of a hunt across services.</p>
+        <p class="big-fig"><strong>−40%</strong><span>mean time to resolve incidents</span></p>
+      </div>
+      <figure class="case-visual trace tilt">
+        <div class="trace-head"><span>Trace · POST /declarations/submit</span><span>412 ms</span></div>
+        <ol class="trace-rows">
+          <li style="--s:0;--w:100"><span class="tl">gateway</span><span class="tb"><i></i></span><span class="tm">412 ms</span></li>
+          <li style="--s:2;--w:8" class="d1"><span class="tl">identity · token check</span><span class="tb"><i></i></span><span class="tm">34 ms</span></li>
+          <li style="--s:11;--w:81" class="d1"><span class="tl">declarations api</span><span class="tb"><i></i></span><span class="tm">334 ms</span></li>
+          <li style="--s:14;--w:16" class="d2"><span class="tl">tariff · rules lookup</span><span class="tb"><i></i></span><span class="tm">66 ms</span></li>
+          <li style="--s:31;--w:47" class="d2 slow"><span class="tl">duty engine · calculate</span><span class="tb"><i></i></span><span class="tm">194 ms</span></li>
+          <li style="--s:79;--w:9" class="d2"><span class="tl">ledger · post payment</span><span class="tb"><i></i></span><span class="tm">37 ms</span></li>
+          <li style="--s:89;--w:7" class="d1"><span class="tl">notify</span><span class="tb"><i></i></span><span class="tm">29 ms</span></li>
+        </ol>
+        <figcaption class="note">Illustrative, not real production data.</figcaption>
+      </figure>
+    </article>
+
+    <!-- b. Identity -->
+    <article class="case case-flip rise">
+      <div class="case-copy">
+        <p class="case-tag">Identity and access</p>
+        <h3>One sign-in for 150K+ users</h3>
+        <p>Built single sign-on on IdentityServer4 and OpenID Connect, so traders, agents and officers sign in once and every service trusts the same token. Login, consent and token issuing live in one place, and each service checks roles and scopes for itself.</p>
+        <ul class="chips">
+          <li>OpenID Connect</li><li>OAuth 2.0</li><li>IdentityServer4</li><li>JWT</li>
+        </ul>
+      </div>
+      <figure class="case-visual flow tilt">
+        <ol class="flow-steps">
+          <li><span class="fn">1</span><strong>Trader</strong><span>opens any portal</span></li>
+          <li><span class="fn">2</span><strong>Redirect</strong><span>to the identity server</span></li>
+          <li><span class="fn">3</span><strong>Sign in</strong><span>once, with consent</span></li>
+          <li><span class="fn">4</span><strong>Token</strong><span>accepted by every service</span></li>
+        </ol>
+        <figcaption class="note">The sign-in flow every portal shares.</figcaption>
+      </figure>
+    </article>
+
+    <!-- c. Rules engine -->
+    <article class="case rise">
+      <div class="case-copy">
+        <p class="case-tag">Rules engine</p>
+        <h3>Duty rates that change without a deploy</h3>
+        <p>Moved duty calculation out of code and into a configuration-driven engine, where rates, exemptions and conditions are data. That took a large tariff migration behind it, so a rate change is now an edit rather than a release.</p>
+      </div>
+      <figure class="case-visual rules tilt">
+        <div class="rules-head"><span>Condition</span><span>Duty</span></div>
+        <ol class="rules-list" id="rules">
+          <li class="on"><span>Textiles · origin A · value under limit</span><b>12%</b></li>
+          <li><span>Textiles · with trade agreement certificate</span><b>0%</b></li>
+          <li><span>Electronics · standard</span><b>20%</b></li>
+          <li><span>Medical supplies · exemption code</span><b>Exempt</b></li>
+        </ol>
+        <figcaption class="note">Simplified examples, not real tariff data.</figcaption>
+      </figure>
+    </article>
+
+    <ul class="minor-grid">
+      <li class="minor rise tilt"><h4>Transaction checkpoints</h4><p>Multi-step filings resume or roll back cleanly when a step fails.</p></li>
+      <li class="minor rise tilt"><h4>Gateway payload encryption</h4><p>Sensitive trade and payment data is encrypted between the gateway and services.</p></li>
+      <li class="minor rise tilt"><h4>Payment ledger</h4><p>Balances and receipts always agree, posting by posting.</p></li>
+      <li class="minor rise tilt"><h4>Tariff data migration</h4><p>Moved the tariff data and checked the new engine against the old results.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience band-panel" id="experience" aria-labelledby="exp-h">
+  <div class="wrap">
+    <header class="section-head rise">
+      <p class="eyebrow">Experience</p>
+      <h2 id="exp-h">Building .NET systems since December 2022</h2>
+    </header>
+    <ol class="jobs">
+      <li class="job rise">
+        <div class="job-when"><span class="todo">start date to add</span> – present</div>
+        <div class="job-body">
+          <h3>Software Engineer <span class="todo">to confirm</span></h3>
+          <p class="job-where">National government trade platform</p>
+          <p>Single sign-on for 150K+ users, OpenTelemetry tracing across 10+ microservices, a configuration-driven duty engine, transaction checkpoints, payload encryption and the payment ledger.</p>
+          <ul class="chips">
+            <li>C#</li><li>ASP.NET Core</li><li>IdentityServer4</li><li>OpenID Connect</li><li>OpenTelemetry</li><li>Microservices</li>
+          </ul>
+        </div>
+      </li>
+      <li class="job rise">
+        <div class="job-when"><span class="todo">dates to add</span></div>
+        <div class="job-body">
+          <h3>Software Engineer <span class="todo">to confirm</span></h3>
+          <p class="job-where">BenchMatrix · digital banking for a bank in Bahrain</p>
+          <p>Account closure with maker-checker approval, and KYC for customer onboarding.</p>
+        </div>
+      </li>
+      <li class="job rise">
+        <div class="job-when"><span class="todo">dates to add</span></div>
+        <div class="job-body">
+          <h3>Software Engineer <span class="todo">to confirm</span></h3>
+          <p class="job-where">BailsSoft · multi-tenant fintech SaaS</p>
+          <p>ASP.NET Core backend on SQL Server, a React front end with DevExtreme, role-based access control and multi-tenancy.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects band-deep" id="projects" aria-labelledby="proj-h">
+  <div class="wrap">
+    <header class="section-head rise">
+      <p class="eyebrow">Projects</p>
+      <h2 id="proj-h">Things I'm building</h2>
+    </header>
+    <div class="proj-grid">
+      <article class="proj proj-cobalt rise tilt">
+        <div class="proj-copy">
+          <p class="case-tag">Intently</p>
+          <h3>AI search for online stores that understands what shoppers mean</h3>
+          <p>In English, Urdu and Roman Urdu. Stores add it with one embeddable widget.</p>
+          <ul class="chips">
+            <li>FastAPI</li><li>Postgres</li><li>pgvector</li><li>Open embedding models</li><li>Semantic search</li>
+          </ul>
+          <p class="proj-link">Live site <span class="todo">link to add</span></p>
+        </div>
+        <figure class="search-mock" aria-label="Animated example of Intently search">
+          <div class="sm-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span class="sm-q" id="smq" dir="auto"></span><span class="sm-caret" aria-hidden="true"></span></div>
+          <p class="sm-understood" id="smu" aria-live="polite"></p>
+          <ul class="sm-results" id="smr"></ul>
+          <figcaption class="note">An illustration, not the live product.</figcaption>
+        </figure>
+      </article>
+      <article class="proj proj-hot rise tilt">
+        <p class="case-tag">dripd</p>
+        <h3>Outfit planner for Gen Z</h3>
+        <p>Put together looks from your own wardrobe. An early build.</p>
+        <ul class="chips"><li>Flutter</li><li>Supabase</li></ul>
+      </article>
+      <article class="proj proj-earlier rise">
+        <p class="case-tag">Earlier projects</p>
+        <ul class="earlier">
+          <li><strong>Trace Matrix</strong> <span class="todo">one line to add</span></li>
+          <li><strong>Automated Attendance System</strong> <span class="todo">one line to add</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills band-white" id="skills" aria-labelledby="skills-h">
+  <div class="wrap">
+    <header class="section-head rise">
+      <p class="eyebrow">Skills</p>
+      <h2 id="skills-h">What I work with</h2>
+    </header>
+    <div class="skill-cols">
+      <div class="skill-col rise">
+        <h3>Backend and .NET</h3>
+        <ul><li>C# and .NET</li><li>ASP.NET Core</li><li>Microservices</li><li>SQL Server</li><li>Postgres and pgvector</li><li>FastAPI</li></ul>
+      </div>
+      <div class="skill-col rise">
+        <h3>Identity, security and reliability</h3>
+        <ul><li>IdentityServer4</li><li>OpenID Connect and OAuth 2.0</li><li>RBAC</li><li>Payload encryption</li><li>OpenTelemetry tracing</li><li>Distributed transactions</li></ul>
+      </div>
+      <div class="skill-col rise">
+        <h3>Cloud, front end and mobile</h3>
+        <ul><li>Microsoft Azure</li><li>React</li><li>DevExtreme</li><li>Flutter</li><li>Supabase</li><li>Semantic search with open models</li></ul>
+      </div>
+    </div>
+    <div class="skill-foot">
+      <div class="certs rise">
+        <h3>Certifications</h3>
+        <ul>
+          <li class="cert"><b>AZ-204</b><span>Azure Developer Associate</span></li>
+          <li class="cert"><b>AZ-900</b><span>Azure Fundamentals</span></li>
+        </ul>
+      </div>
+      <div class="lip rise">
+        <h3>Learning in public</h3>
+        <p>A 40-day LinkedIn series on how real products scaled.</p>
+        <ol class="days" id="days" aria-label="40-day series, one square per day"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact band-hot" id="contact" aria-labelledby="contact-h">
+  <div class="wrap contact-grid">
+    <div class="rise">
+      <h2 id="contact-h">Let's talk about your next backend hire.</h2>
+      <p class="contact-sub">Based in Pakistan and open to roles in the EU, UK, Gulf and Malaysia, or remote, with relocation.</p>
+    </div>
+    <ul class="contact-list rise">
+      <li><span class="cl-k">Email</span><span class="todo">to add</span></li>
+      <li><span class="cl-k">LinkedIn</span><span class="todo">to add</span></li>
+      <li><span class="cl-k">GitHub</span><a href="https://github.com/ShaheryarKhan728" rel="noopener">ShaheryarKhan728</a></li>
+      <li><span class="cl-k">CV</span><span class="todo">file to add</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer band-deep">
+  <div class="wrap foot-inner">
+    <p>Shaheryar Khan, software engineer</p>
+    <p>C# · .NET · Azure</p>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
