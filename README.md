@@ -13,9 +13,8 @@ css/styles.css        Styles (palette and fonts at the top)
 js/main.js            Mobile menu and contact form settings
 assets/fonts/         Fraunces and Newsreader, self-hosted (SIL Open Font License)
 assets/img/work/      Store and website screenshots and videos
-assets/img/creatives/ Ad designs and the video ad
+assets/img/creatives/ Ad designs
 assets/img/results/   Ad account screenshots (cropped and blurred)
-assets/img/app/       My Style app screens
 .nojekyll             Tells GitHub Pages to serve files as they are
 ```
 
@@ -36,7 +35,7 @@ using only names and figures visible in them.
 
 - **Stores & websites:** 11 projects. Eight full-page captures scroll inside their frame on hover;
   the fashion store, Market Charm and the pet hair roller are shown wide (two as screen recordings).
-- **Ad creative:** Le Dallas, Hoster, All-Terrain Dogs, Buddy4ever, and the prayer mat video ad.
+- **Ad creative:** Le Dallas, Hoster, All-Terrain Dogs and Buddy4ever.
 - **Ad results:** 14 Meta and Google screenshots with captions and four headline figures.
 
 Privacy edits made before adding the results: `meta-usd-leads-account.jpg` was cropped to the
