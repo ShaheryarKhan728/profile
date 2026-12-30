@@ -28,27 +28,36 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-## Placeholders to fill in
+## What is in the site
 
-Everything waiting for real content is in `[square brackets]` or marked with a
-`PLACEHOLDER` comment. Search the files for `[` and `PLACEHOLDER` to find them all.
+The work, ad creative and ad results come from the material Shaheryar sent (the
+`freelance-portfolio-material` zip). Card text was written from what each screenshot shows,
+using only names and figures visible in them.
+
+- **Stores & websites:** 11 projects. Eight full-page captures scroll inside their frame on hover;
+  the fashion store, Market Charm and the pet hair roller are shown wide (two as screen recordings).
+- **Ad creative:** Le Dallas, Hoster, All-Terrain Dogs, Buddy4ever, and the prayer mat video ad.
+- **Ad results:** 14 Meta and Google screenshots with captions and four headline figures.
+
+Privacy edits made before adding the results: `meta-usd-leads-account.jpg` was cropped to the
+table, removing the account name, URL and browser tabs, and its campaign-name column is blurred
+because the names identify the client. `meta-usd-shopify-purchases.jpg` was cropped to remove
+the ad account ID.
+
+## Still to fill in
+
+Search the files for `[` and `PLACEHOLDER` to find these.
 
 | Where | What to add |
 | --- | --- |
-| Stores & websites | 9 projects: screenshot or video, platform, niche, a short description written from the screenshots, and the live link once given. Store names are still needed for the dog-accessories, flame-diffuser, prayer-mat, family and fashion stores. |
-| Ad creative | Designs for Le Dallas, Hoster, All-Terrain Dogs and Buddy4ever, plus the video ad |
-| Ad results | 14 Meta and Google screenshots, each captioned with platform, currency and only the figures it shows |
-| App | My Style screens, a description and the Play Store link |
+| Stores & websites | Live links, and real names for the dog & cat accessories, flame diffuser, family, prayer mat, fashion and pet hair roller stores (their logos are too small to read in the screenshots) |
+| App | What My Style does, any screenshots, and the Play Store link |
 | FAQ | Starting prices, if wanted |
 | Contact | Email, WhatsApp, Upwork, Fiverr and LinkedIn links |
 | `js/main.js` | `CONTACT_EMAIL` |
 
-The steps for swapping a placeholder for a real image are written as comments above each section
-in `index.html`. To add a project, copy a whole `<article class="piece">` block.
-
-Before publishing ad screenshots, crop or blur client names, account IDs, URLs and browser
-tabs unless the client has agreed to be shown. One of the screenshots shows a full window
-with all of these.
+To add a live link, put this after a card's description:
+`<a class="visit" href="URL" target="_blank" rel="noopener">Visit the store &nearr;</a>`
 
 ## Contact form
 
