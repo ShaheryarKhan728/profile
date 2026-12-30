@@ -44,17 +44,14 @@ table, removing the account name, URL and browser tabs, and its campaign-name co
 because the names identify the client. `meta-usd-shopify-purchases.jpg` was cropped to remove
 the ad account ID.
 
-## Still to fill in
+## Names and links
 
-Search the files for `[` and `PLACEHOLDER` to find these.
+Store links aren't included, as Shaheryar doesn't have them. The dog & cat store is named
+All-Terrain Dogs from its footer logo. The other store logos have no readable text, so those
+cards use descriptive names: Fashion store, Pet hair roller, Flame diffuser, Family store and
+Interactive prayer mat. Starting prices are left out of the FAQ on purpose.
 
-| Where | What to add |
-| --- | --- |
-| Stores & websites | Live links, and real names for the dog & cat accessories, flame diffuser, family, prayer mat, fashion and pet hair roller stores (their logos are too small to read in the screenshots) |
-| App | What My Style does, any screenshots, and the Play Store link |
-| FAQ | Starting prices, if wanted |
-
-To add a live link, put this after a card's description:
+To add a live link later, put this after a card's description:
 `<a class="visit" href="URL" target="_blank" rel="noopener">Visit the store &nearr;</a>`
 
 ## Contact form
