@@ -170,6 +170,7 @@ a.frame:hover::after { opacity: 0; }
 .offer h3 { font-size: 1.45rem; }
 .offer p:not(.meta) { font-size: 1.02rem; color: var(--ink-soft); }
 .sub-head { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1.2rem; }
+.sub-head + .eng { margin-top: 0; }
 .eng { border-top: 1px solid var(--ink); }
 .eng-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 2.5rem; padding: 2rem 0; border-bottom: 1px solid var(--rule); }
 .eng-title h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
@@ -183,6 +184,11 @@ a.frame:hover::after { opacity: 0; }
 .eng-stats strong { display: block; font-family: var(--display); font-weight: 400; font-size: 2.1rem; line-height: 1.1; color: var(--clay); }
 .chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .chips li { font-family: var(--display); font-size: 0.82rem; padding: 0.2rem 0.65rem; border: 1px solid var(--ink-soft); border-radius: 999px; color: var(--ink); }
+.eng-ai { margin-bottom: 4rem; }
+.eng-small { margin-top: 2rem; padding: 1.2rem 0; border-bottom: 1px solid var(--rule); }
+.eng-small .meta { margin-bottom: 0.3rem; }
+.eng-small p:not(.meta) { margin: 0; color: var(--ink-soft); max-width: 52em; }
+.eng-small strong { font-family: var(--display); font-weight: 500; color: var(--ink); }
 .stack { margin: 2rem 0 0; font-size: 1rem; color: var(--ink-soft); }
 .stack span { font-family: var(--display); color: var(--ink); margin-right: 0.3rem; }
 
