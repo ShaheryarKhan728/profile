@@ -55,10 +55,19 @@ To add a live link later, put this after a card's description:
 
 ## Contact form
 
-By default the form opens the visitor's email app with the message filled in, so it needs no
-server. To get messages straight to an inbox instead, create a free form on
-[Formspree](https://formspree.io), set the form's `action` to the Formspree URL, and set
-`USE_MAILTO = false` in `js/main.js`.
+Messages go straight to emailshaheryar@gmail.com through [FormSubmit](https://formsubmit.co),
+which is free and needs no account. The form posts to
+`https://formsubmit.co/ajax/emailshaheryar@gmail.com` (set in `index.html`).
+
+- **One-time activation:** after the first message sent through the live site, FormSubmit emails
+  an "Activate Form" link to that address. Click it once; until then messages are not delivered.
+- **Spam:** FormSubmit filters spam, and the form has a hidden `_honey` trap field that bots fill in
+  and people never see. Anything with it filled is dropped without being sent.
+- **Each message** arrives as a table with the name, email, service and details, the subject
+  "New enquiry: <service> from <name>", and Reply goes to the visitor's email.
+- **Fallback:** if a send fails, the form keeps what was typed and shows the email address to
+  write to directly. Setting `USE_MAILTO = true` in `js/main.js` switches back to opening the
+  visitor's own email app instead.
 
 ## Deploying (only when ready)
 

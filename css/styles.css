@@ -216,7 +216,7 @@ a.frame:hover::after { opacity: 0; }
 .contacts a { color: var(--paper); text-decoration: underline; text-decoration-color: #e8a57f; text-underline-offset: 0.25em; }
 .contacts a:hover { color: #e8a57f; }
 .contacts .proof { display: block; font-size: 0.9rem; color: #b9b09f; margin-top: 0.15rem; }
-.enquiry { display: grid; gap: 0.4rem; --glow: #e8a57f; --soft: #b9b09f; --bad: #ff8b7b; }
+.enquiry { position: relative; display: grid; gap: 0.4rem; --glow: #e8a57f; --soft: #b9b09f; --bad: #ff8b7b; }
 
 /* Fields with floating labels */
 .field { position: relative; padding-top: 1.3rem; }
@@ -329,6 +329,8 @@ a.frame:hover::after { opacity: 0; }
 .send.is-sending .send-icon { animation: fly 0.7s ease-in forwards; }
 .send.is-sent { background: var(--glow); }
 .send.is-sent .send-icon { animation: pop 0.35s ease; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-status a { color: var(--paper); }
 .form-status { margin: 0.4rem 0 0; font-size: 0.95rem; color: #d5cdbd; min-height: 1.5em; }
 
 @keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }

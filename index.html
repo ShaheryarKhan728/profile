@@ -365,8 +365,15 @@
           </dl>
         </div>
 
-        <!-- Opens the visitor's email app by default; see CONTACT_EMAIL / USE_MAILTO in js/main.js. -->
-        <form class="enquiry" id="contact-form" action="#" method="post" novalidate>
+        <!-- Messages are delivered to Shaheryar's inbox by FormSubmit (formsubmit.co), free and with no account.
+             FormSubmit sends a one-time activation email to that address after the first message. -->
+        <form class="enquiry" id="contact-form" action="https://formsubmit.co/ajax/emailshaheryar@gmail.com" method="post" novalidate>
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <div class="trap" aria-hidden="true">
+            <label for="f-honey">Leave this empty</label>
+            <input id="f-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" />
+          </div>
           <div class="field">
             <input id="f-name" type="text" name="name" required autocomplete="name" placeholder=" " aria-describedby="f-name-msg" />
             <label for="f-name">Your name</label>

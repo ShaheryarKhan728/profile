@@ -1,9 +1,9 @@
 // ===== Settings =====
 // The email address that receives enquiries from the contact form.
 const CONTACT_EMAIL = "emailshaheryar@gmail.com";
-// true: the form opens the visitor's email app with the message filled in (no backend needed).
-// false: the form posts to its action URL (e.g. Formspree). See the note in index.html.
-const USE_MAILTO = true;
+// false: the form posts to its action URL (FormSubmit), which emails the message to CONTACT_EMAIL.
+// true: the form opens the visitor's own email app instead, with the message filled in.
+const USE_MAILTO = false;
 
 // ===== Mobile menu =====
 const toggle = document.querySelector(".nav-toggle");
@@ -134,20 +134,36 @@ form.addEventListener("submit", async (e) => {
     return;
   }
 
+  // Bots fill the hidden trap field; people never see it. Pretend it worked and send nothing.
+  if (String(data.get("_honey") || "").trim()) {
+    setButton("is-sent", "Thanks");
+    return;
+  }
+  data.delete("_honey");
+  data.set("_subject", `New enquiry: ${data.get("service")} from ${data.get("name")}`);
+  data.set("_replyto", String(data.get("email")));
+
   try {
     const res = await fetch(form.action, {
       method: "POST",
       body: data,
       headers: { Accept: "application/json" },
     });
-    if (!res.ok) throw new Error(res.statusText);
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || String(json.success) === "false") throw new Error(json.message || res.statusText);
     form.reset();
     fields.forEach((f) => f.classList.remove("filled", "valid"));
     setButton("is-sent", `Thanks, ${firstName}`);
     statusEl.textContent = "Your message was sent. I'll get back to you soon.";
+    setTimeout(() => setButton(null, "Send"), 7000);
   } catch {
     setButton(null, "Send");
-    statusEl.textContent = `Something went wrong. Please email me at ${CONTACT_EMAIL}.`;
+    statusEl.innerHTML = "";
+    statusEl.append(
+      "That didn't go through. Please try again, or email me at ",
+      Object.assign(document.createElement("a"), { href: `mailto:${CONTACT_EMAIL}`, textContent: CONTACT_EMAIL }),
+      "."
+    );
   }
 });
 
