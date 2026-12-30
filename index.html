@@ -366,12 +366,22 @@
         </div>
 
         <!-- Opens the visitor's email app by default; see CONTACT_EMAIL / USE_MAILTO in js/main.js. -->
-        <form class="enquiry" id="contact-form" action="#" method="post">
-          <label>Your name<input type="text" name="name" required autocomplete="name" /></label>
-          <label>Email<input type="email" name="email" required autocomplete="email" /></label>
-          <label>What do you need?
-            <select name="service" required>
-              <option value="">Choose one</option>
+        <form class="enquiry" id="contact-form" action="#" method="post" novalidate>
+          <div class="field">
+            <input id="f-name" type="text" name="name" required autocomplete="name" placeholder=" " aria-describedby="f-name-msg" />
+            <label for="f-name">Your name</label>
+            <span class="field-line" aria-hidden="true"></span>
+            <p class="field-msg" id="f-name-msg"></p>
+          </div>
+          <div class="field">
+            <input id="f-email" type="email" name="email" required autocomplete="email" placeholder=" " aria-describedby="f-email-msg" />
+            <label for="f-email">Email</label>
+            <span class="field-line" aria-hidden="true"></span>
+            <p class="field-msg" id="f-email-msg"></p>
+          </div>
+          <div class="field field-select">
+            <select id="f-service" name="service" required aria-describedby="f-service-msg">
+              <option value=""></option>
               <option>Shopify store</option>
               <option>WordPress website</option>
               <option>Custom website or software</option>
@@ -380,9 +390,19 @@
               <option>A store and the ads to launch it</option>
               <option>Not sure yet</option>
             </select>
-          </label>
-          <label>A few details<textarea name="message" rows="5" required placeholder="What do you sell, and what do you have so far?"></textarea></label>
-          <button type="submit" class="button">Send</button>
+            <label for="f-service">What do you need?</label>
+            <span class="field-line" aria-hidden="true"></span>
+            <p class="field-msg" id="f-service-msg"></p>
+          </div>
+          <div class="field field-area">
+            <textarea id="f-message" name="message" rows="5" required placeholder="What do you sell, and what do you have so far?" aria-describedby="f-message-msg"></textarea>
+            <label for="f-message">A few details</label>
+            <p class="field-msg" id="f-message-msg"></p>
+          </div>
+          <button type="submit" class="button send">
+            <span class="send-text">Send</span>
+            <span class="send-icon" aria-hidden="true">&rarr;</span>
+          </button>
           <p class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>

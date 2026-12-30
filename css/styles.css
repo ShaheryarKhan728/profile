@@ -216,28 +216,76 @@ a.frame:hover::after { opacity: 0; }
 .contacts a { color: var(--paper); text-decoration: underline; text-decoration-color: #e8a57f; text-underline-offset: 0.25em; }
 .contacts a:hover { color: #e8a57f; }
 .contacts .proof { display: block; font-size: 0.9rem; color: #b9b09f; margin-top: 0.15rem; }
-.enquiry { display: grid; gap: 1.1rem; }
-.enquiry label { display: grid; gap: 0.35rem; font-size: 0.9rem; color: #d5cdbd; }
-.enquiry input, .enquiry select, .enquiry textarea {
-  font: inherit; font-family: var(--text); font-size: 1.05rem;
-  color: var(--paper); background: transparent;
-  border: 0; border-bottom: 1px solid rgba(243, 237, 226, 0.45);
-  padding: 0.55rem 0; border-radius: 0;
+.enquiry { display: grid; gap: 0.4rem; --glow: #e8a57f; --soft: #b9b09f; --bad: #ff8b7b; }
+
+/* Fields with floating labels */
+.field { position: relative; padding-top: 1.3rem; }
+.field label {
+  position: absolute; left: 0; top: 1.95rem;
+  font-family: var(--text); font-size: 1.08rem; color: var(--soft);
+  pointer-events: none; transform-origin: left top;
+  transition: transform 0.25s ease, color 0.25s ease, top 0.25s ease;
 }
+.field:focus-within label,
+.field.filled label { transform: translateY(-1.55rem) scale(0.8); color: var(--glow); }
+.field.filled:not(:focus-within) label { color: var(--soft); }
+
+.enquiry input, .enquiry select, .enquiry textarea {
+  width: 100%;
+  font: inherit; font-family: var(--text); font-size: 1.08rem;
+  color: var(--paper); background: transparent;
+  border: 0; border-bottom: 1px solid rgba(243, 237, 226, 0.4);
+  padding: 0.6rem 0; border-radius: 0;
+  transition: border-color 0.25s, box-shadow 0.3s;
+}
+.enquiry input:focus, .enquiry select:focus, .enquiry textarea:focus { outline: none; }
+.enquiry input::placeholder { color: transparent; }
+
+/* Animated underline with a soft glow */
+.field-line {
+  position: absolute; left: 0; right: 0; bottom: 1.9rem; height: 2px;
+  background: var(--glow);
+  box-shadow: 0 0 12px rgba(232, 165, 127, 0.75);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.field:focus-within .field-line { transform: scaleX(1); }
+
+/* Messages under each field */
+.enquiry .field-msg {
+  min-height: 1.9rem; margin: 0; padding-top: 0.35rem;
+  font-size: 0.9rem; color: var(--bad);
+  opacity: 0; transform: translateY(-4px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.field.invalid .field-msg { opacity: 1; transform: none; }
+.field.invalid .field-msg::before { content: "! "; font-weight: 600; }
+.field-area.invalid textarea { box-shadow: 0 0 0 3px rgba(255, 139, 123, 0.15); }
+.field.invalid input, .field.invalid select, .field.invalid textarea { border-color: var(--bad); }
+.field.invalid .field-line { background: var(--bad); box-shadow: 0 0 12px rgba(255, 139, 123, 0.55); }
+.field.invalid label { color: var(--bad) !important; }
+.field.valid::after {
+  content: "\2713"; position: absolute; right: 0; top: 1.95rem;
+  color: var(--glow); font-size: 0.95rem;
+  animation: pop 0.3s ease;
+}
+.field-select.valid::after { content: none; }
+.field-area.valid::after { top: 2.1rem; right: 0.7rem; }
+.field.shake { animation: shake 0.4s ease; }
+
+/* Dropdown */
 .enquiry select {
   appearance: none;
   cursor: pointer;
   padding-right: 2rem;
   background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23e8a57f' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 0.2rem center;
 }
-/* Open list: colours and font for browsers that let options be styled */
 .enquiry select option { background: var(--moss); color: var(--paper); font-family: var(--text); font-size: 1.05rem; }
 .enquiry select option:checked { background: #3d5a47; }
-/* Fully themed list in browsers with customizable selects (Chrome, Edge) */
 @supports (appearance: base-select) {
   .enquiry select, .enquiry select::picker(select) { appearance: base-select; }
-  .enquiry select { background-image: none; padding-right: 0; display: flex; justify-content: space-between; align-items: center; }
-  .enquiry select::picker-icon { color: #e8a57f; transition: rotate 0.2s; }
+  .enquiry select { background-image: none; padding-right: 0; display: flex; justify-content: space-between; align-items: center; min-height: 2.75rem; }
+  .enquiry select::picker-icon { color: var(--glow); transition: rotate 0.2s; }
   .enquiry select:open::picker-icon { rotate: 180deg; }
   .enquiry select::picker(select) {
     background: var(--moss);
@@ -251,15 +299,41 @@ a.frame:hover::after { opacity: 0; }
   }
   .enquiry select option { padding: 0.6rem 1rem; background: transparent; }
   .enquiry select option:hover, .enquiry select option:focus-visible { background: rgba(243, 237, 226, 0.1); color: #fff; outline: none; }
-  .enquiry select option:checked { background: transparent; color: #e8a57f; }
-  .enquiry select option::checkmark { color: #e8a57f; }
+  .enquiry select option:checked { background: transparent; color: var(--glow); }
+  .enquiry select option::checkmark { color: var(--glow); }
   .enquiry select option[value=""] { display: none; }
 }
-.enquiry textarea { border: 1px solid rgba(243, 237, 226, 0.45); padding: 0.7rem; }
-.enquiry input:focus, .enquiry select:focus, .enquiry textarea:focus { outline: none; border-color: #e8a57f; }
-.enquiry .button { background: var(--paper); color: var(--ink); justify-self: start; }
-.enquiry .button:hover { background: #e8a57f; }
-.form-status { margin: 0; font-size: 0.95rem; }
+
+/* Message box */
+.field-area { padding-top: 1.6rem; }
+.field-area label { left: 0.75rem; top: 2.3rem; }
+.field-area:focus-within label, .field-area.filled label { transform: translate(-0.75rem, -1.95rem) scale(0.8); }
+.enquiry textarea { border: 1px solid rgba(243, 237, 226, 0.4); padding: 0.7rem 0.75rem; resize: vertical; }
+.enquiry textarea::placeholder { color: transparent; transition: color 0.3s; }
+.enquiry textarea:focus::placeholder { color: rgba(243, 237, 226, 0.4); }
+.enquiry textarea:focus { border-color: var(--glow); box-shadow: 0 0 0 3px rgba(232, 165, 127, 0.18), 0 0 18px rgba(232, 165, 127, 0.25); }
+
+/* Send button */
+.enquiry .send {
+  justify-self: start; margin-top: 0.6rem;
+  display: inline-flex; align-items: center; gap: 0.7rem;
+  background: var(--paper); color: var(--ink);
+  min-width: 9rem; justify-content: center;
+  overflow: hidden; position: relative;
+  transition: background 0.25s, color 0.25s, box-shadow 0.25s, transform 0.15s;
+}
+.enquiry .send:hover { background: var(--glow); box-shadow: 0 0 22px rgba(232, 165, 127, 0.45); }
+.enquiry .send:active { transform: scale(0.97); }
+.send-icon { display: inline-block; transition: transform 0.3s ease; }
+.enquiry .send:hover .send-icon { transform: translateX(4px); }
+.send.is-sending .send-icon { animation: fly 0.7s ease-in forwards; }
+.send.is-sent { background: var(--glow); }
+.send.is-sent .send-icon { animation: pop 0.35s ease; }
+.form-status { margin: 0.4rem 0 0; font-size: 0.95rem; color: #d5cdbd; min-height: 1.5em; }
+
+@keyframes shake { 0%, 100% { transform: none; } 25% { transform: translateX(-5px); } 50% { transform: translateX(4px); } 75% { transform: translateX(-2px); } }
+@keyframes pop { 0% { transform: scale(0.4); opacity: 0; } 70% { transform: scale(1.15); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes fly { 0% { transform: none; } 40% { transform: translateX(-3px); } 100% { transform: translateX(40px); opacity: 0; } }
 
 /* ===== Footer ===== */
 .colophon { background: var(--moss); color: #b9b09f; border-top: 1px solid rgba(243, 237, 226, 0.2); font-size: 0.95rem; }
@@ -300,5 +374,5 @@ a.frame:hover::after { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
