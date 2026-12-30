@@ -221,6 +221,7 @@ a.frame:hover::after { opacity: 0; }
 .contacts dd { margin: 0; }
 .contacts a { color: var(--paper); text-decoration: underline; text-decoration-color: #e8a57f; text-underline-offset: 0.25em; }
 .contacts a:hover { color: #e8a57f; }
+.contacts .proof { display: block; font-size: 0.9rem; color: #b9b09f; margin-top: 0.15rem; }
 .enquiry { display: grid; gap: 1.1rem; }
 .enquiry label { display: grid; gap: 0.35rem; font-size: 0.9rem; color: #d5cdbd; }
 .enquiry input, .enquiry select, .enquiry textarea {
