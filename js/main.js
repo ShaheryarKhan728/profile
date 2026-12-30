@@ -13,6 +13,7 @@ toggle.addEventListener("click", () => {
   const open = nav.classList.toggle("open");
   toggle.setAttribute("aria-expanded", String(open));
   toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  toggle.textContent = open ? "Close" : "Menu";
 });
 
 nav.querySelectorAll("a").forEach((link) =>
@@ -20,35 +21,7 @@ nav.querySelectorAll("a").forEach((link) =>
     nav.classList.remove("open");
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Open menu");
-  })
-);
-
-// ===== Project filters =====
-const filterButtons = document.querySelectorAll(".filter");
-const projects = document.querySelectorAll(".project-card");
-
-function applyFilter(category) {
-  filterButtons.forEach((btn) => {
-    const active = btn.dataset.filter === category;
-    btn.classList.toggle("active", active);
-    btn.setAttribute("aria-pressed", String(active));
-  });
-  projects.forEach((card) => {
-    card.hidden = category !== "all" && card.dataset.category !== category;
-  });
-}
-
-filterButtons.forEach((btn) => btn.addEventListener("click", () => applyFilter(btn.dataset.filter)));
-
-// "View ... projects" links on the service cards jump to Work with that filter on.
-document.querySelectorAll("[data-filter-link]").forEach((link) =>
-  link.addEventListener("click", () => applyFilter(link.dataset.filterLink))
-);
-
-// Placeholder links (href="#") do nothing until real URLs are added.
-document.querySelectorAll("a.is-placeholder").forEach((link) =>
-  link.addEventListener("click", (e) => {
-    if (link.getAttribute("href") === "#") e.preventDefault();
+    toggle.textContent = "Menu";
   })
 );
 
@@ -66,7 +39,6 @@ form.addEventListener("submit", async (e) => {
       `Name: ${data.get("name")}`,
       `Email: ${data.get("email")}`,
       `Service: ${data.get("service")}`,
-      `Budget: ${data.get("budget") || "Not specified"}`,
       "",
       data.get("message"),
     ].join("\n");
