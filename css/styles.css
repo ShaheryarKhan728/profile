@@ -201,6 +201,19 @@ a.frame:hover::after { opacity: 0; }
 .tiles-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .tiles-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
+/* Two brands with few designs share one row, sized so their images line up */
+.brand-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.71fr) minmax(0, 1fr);
+  grid-template-areas: "a-text b-text" "a-tiles b-tiles";
+  column-gap: 2.5rem; row-gap: 1.2rem;
+  padding: 2.6rem 0; border-bottom: 1px solid var(--rule);
+}
+.pair-a-text { grid-area: a-text; } .pair-b-text { grid-area: b-text; }
+.pair-a-tiles { grid-area: a-tiles; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+.pair-b-tiles { grid-area: b-tiles; grid-template-columns: minmax(0, 1fr); }
+.brand-pair .brand-text p:not(.meta) { max-width: 30em; }
+
 /* ===== Ad results ===== */
 .highlights {
   list-style: none; padding: 0; margin: 0 0 3rem;
@@ -400,8 +413,13 @@ a.frame:hover::after { opacity: 0; }
   .pages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.2rem; }
   .pages h3 { font-size: 1.25rem; }
   .pages .piece p:not(.meta) { font-size: 0.95rem; }
-  .tiles-5, .tiles-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .tiles-3:has(> :nth-child(-n+2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Le Dallas stories: a swipeable strip instead of a 3 + 2 grid */
+  .tiles-5 { display: flex; gap: 0.7rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.6rem; margin-right: -1.25rem; padding-right: 1.25rem; }
+  .tiles-5 img { flex: 0 0 auto; width: 44%; scroll-snap-align: start; }
+  .brand-pair { grid-template-columns: minmax(0, 1fr); grid-template-areas: "a-text" "a-tiles" "b-text" "b-tiles"; row-gap: 1rem; }
+  .pair-b-text { margin-top: 1.4rem; }
+  .pair-b-tiles { max-width: 80%; }
   .chapter-head { grid-template-columns: 1fr; }
   .chapter-head .chapter-no { grid-row: auto; margin-bottom: 0.8rem; }
   .chapter-head p:not(.chapter-no) { grid-column: 1; margin-top: 0.4rem; }
