@@ -1,6 +1,6 @@
 // ===== Settings =====
-// PLACEHOLDER: put the email address that should receive enquiries here.
-const CONTACT_EMAIL = "your-email@example.com";
+// The email address that receives enquiries from the contact form.
+const CONTACT_EMAIL = "emailshaheryar@gmail.com";
 // true: the form opens the visitor's email app with the message filled in (no backend needed).
 // false: the form posts to its action URL (e.g. Formspree). See the note in index.html.
 const USE_MAILTO = true;

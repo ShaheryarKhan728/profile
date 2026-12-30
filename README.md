@@ -53,8 +53,6 @@ Search the files for `[` and `PLACEHOLDER` to find these.
 | Stores & websites | Live links, and real names for the dog & cat accessories, flame diffuser, family, prayer mat, fashion and pet hair roller stores (their logos are too small to read in the screenshots) |
 | App | What My Style does, any screenshots, and the Play Store link |
 | FAQ | Starting prices, if wanted |
-| Contact | Email, WhatsApp and LinkedIn link (Upwork and Fiverr are in) |
-| `js/main.js` | `CONTACT_EMAIL` |
 
 To add a live link, put this after a card's description:
 `<a class="visit" href="URL" target="_blank" rel="noopener">Visit the store &nearr;</a>`
