@@ -220,19 +220,33 @@
 
         <h3 class="sub-head">Engineering work</h3>
         <div class="eng">
-          <article class="eng-row">
+          <article class="eng-row eng-feature">
             <div class="eng-title">
               <p class="meta">Backend · Government</p>
               <h3>National trade platform</h3>
+              <p class="eng-lede">A platform where traders file declarations, pay duties and track shipments. Three of the larger pieces I built:</p>
             </div>
             <div class="eng-body">
-              <p>Traders file declarations, pay duties and track shipments on it. I built single sign-on for its users on IdentityServer4 and OpenID Connect, rolled out OpenTelemetry tracing across its microservices, and moved duty calculation into a rules engine so rate changes no longer need a release.</p>
+              <div class="eng-parts">
+                <div>
+                  <h4>Identity &amp; single sign-on</h4>
+                  <p>One sign-in shared by every portal and service, built on OpenID Connect and OAuth 2.0, with each service checking roles and permissions for itself.</p>
+                </div>
+                <div>
+                  <h4>Observability</h4>
+                  <p>End-to-end tracing with OpenTelemetry, so one request can be followed from the gateway to the database and an incident starts with a single search, not a hunt across services.</p>
+                </div>
+                <div>
+                  <h4>Tariff rules engine</h4>
+                  <p>Duty calculation moved out of code into a configurable rules engine, so rates and exemptions change as data rather than as a new release.</p>
+                </div>
+              </div>
               <ul class="eng-stats">
                 <li><strong>150K+</strong> users on one sign-in</li>
                 <li><strong>10+</strong> microservices traced</li>
                 <li><strong>40%</strong> faster incident resolution</li>
               </ul>
-              <ul class="chips"><li>C#</li><li>ASP.NET Core</li><li>IdentityServer4</li><li>OpenTelemetry</li><li>Microservices</li></ul>
+              <ul class="chips"><li>C#</li><li>ASP.NET Core</li><li>IdentityServer4</li><li>OpenID Connect</li><li>OpenTelemetry</li><li>Microservices</li></ul>
             </div>
           </article>
 
