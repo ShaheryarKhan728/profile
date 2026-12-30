@@ -55,19 +55,15 @@ To add a live link later, put this after a card's description:
 
 ## Contact form
 
-Messages go straight to emailshaheryar@gmail.com through [FormSubmit](https://formsubmit.co),
-which is free and needs no account. The form posts to
-`https://formsubmit.co/ajax/emailshaheryar@gmail.com` (set in `index.html`).
+Messages go straight to emailshaheryar@gmail.com through [Formspree](https://formspree.io), using the
+form "Freelance site" (`https://formspree.io/f/myejvkoy`, set as the form's `action` in `index.html`).
 
-- **One-time activation:** after the first message sent through the live site, FormSubmit emails
-  an "Activate Form" link to that address. Click it once; until then messages are not delivered.
-- **Spam:** FormSubmit filters spam, and the form has a hidden `_honey` trap field that bots fill in
-  and people never see. Anything with it filled is dropped without being sent.
-- **Each message** arrives as a table with the name, email, service and details, the subject
-  "New enquiry: <service> from <name>", and Reply goes to the visitor's email.
-- **Fallback:** if a send fails, the form keeps what was typed and shows the email address to
-  write to directly. Setting `USE_MAILTO = true` in `js/main.js` switches back to opening the
-  visitor's own email app instead.
+- **Spam:** Formspree filters spam, and the form has a hidden `_gotcha` trap field that bots fill in and
+  people never see. Anything with it filled is dropped before sending.
+- **Each message** has the subject "New enquiry: <service> from <name>", and Reply goes to the visitor.
+- **Limits:** the free Formspree plan has a monthly submission limit; check the Formspree dashboard.
+- **Fallback:** if a send fails, the form keeps what was typed and shows the email address to write to.
+  Setting `USE_MAILTO = true` in `js/main.js` switches to opening the visitor's own email app instead.
 
 ## Deploying (only when ready)
 

@@ -1,7 +1,7 @@
 // ===== Settings =====
 // The email address that receives enquiries from the contact form.
 const CONTACT_EMAIL = "emailshaheryar@gmail.com";
-// false: the form posts to its action URL (FormSubmit), which emails the message to CONTACT_EMAIL.
+// false: the form posts to its action URL (Formspree), which emails the message to CONTACT_EMAIL.
 // true: the form opens the visitor's own email app instead, with the message filled in.
 const USE_MAILTO = false;
 
@@ -135,11 +135,11 @@ form.addEventListener("submit", async (e) => {
   }
 
   // Bots fill the hidden trap field; people never see it. Pretend it worked and send nothing.
-  if (String(data.get("_honey") || "").trim()) {
+  if (String(data.get("_gotcha") || "").trim()) {
     setButton("is-sent", "Thanks");
     return;
   }
-  data.delete("_honey");
+  data.delete("_gotcha");
   data.set("_subject", `New enquiry: ${data.get("service")} from ${data.get("name")}`);
   data.set("_replyto", String(data.get("email")));
 
@@ -150,7 +150,9 @@ form.addEventListener("submit", async (e) => {
       headers: { Accept: "application/json" },
     });
     const json = await res.json().catch(() => ({}));
-    if (!res.ok || String(json.success) === "false") throw new Error(json.message || res.statusText);
+    if (!res.ok || json.ok === false || json.errors) {
+      throw new Error((json.errors && json.errors.map((x) => x.message).join(", ")) || res.statusText);
+    }
     form.reset();
     fields.forEach((f) => f.classList.remove("filled", "valid"));
     setButton("is-sent", `Thanks, ${firstName}`);
