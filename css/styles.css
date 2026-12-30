@@ -224,7 +224,37 @@ a.frame:hover::after { opacity: 0; }
   border: 0; border-bottom: 1px solid rgba(243, 237, 226, 0.45);
   padding: 0.55rem 0; border-radius: 0;
 }
-.enquiry select option { color: var(--ink); }
+.enquiry select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 2rem;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23e8a57f' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 0.2rem center;
+}
+/* Open list: colours and font for browsers that let options be styled */
+.enquiry select option { background: var(--moss); color: var(--paper); font-family: var(--text); font-size: 1.05rem; }
+.enquiry select option:checked { background: #3d5a47; }
+/* Fully themed list in browsers with customizable selects (Chrome, Edge) */
+@supports (appearance: base-select) {
+  .enquiry select, .enquiry select::picker(select) { appearance: base-select; }
+  .enquiry select { background-image: none; padding-right: 0; display: flex; justify-content: space-between; align-items: center; }
+  .enquiry select::picker-icon { color: #e8a57f; transition: rotate 0.2s; }
+  .enquiry select:open::picker-icon { rotate: 180deg; }
+  .enquiry select::picker(select) {
+    background: var(--moss);
+    color: var(--paper);
+    border: 1px solid rgba(243, 237, 226, 0.35);
+    border-radius: 0;
+    padding: 0.3rem 0;
+    margin-top: 0.35rem;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+    font-family: var(--text);
+  }
+  .enquiry select option { padding: 0.6rem 1rem; background: transparent; }
+  .enquiry select option:hover, .enquiry select option:focus-visible { background: rgba(243, 237, 226, 0.1); color: #fff; outline: none; }
+  .enquiry select option:checked { background: transparent; color: #e8a57f; }
+  .enquiry select option::checkmark { color: #e8a57f; }
+  .enquiry select option[value=""] { display: none; }
+}
 .enquiry textarea { border: 1px solid rgba(243, 237, 226, 0.45); padding: 0.7rem; }
 .enquiry input:focus, .enquiry select:focus, .enquiry textarea:focus { outline: none; border-color: #e8a57f; }
 .enquiry .button { background: var(--paper); color: var(--ink); justify-self: start; }
