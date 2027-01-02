@@ -253,9 +253,9 @@ a.frame:hover::after { opacity: 0; }
 .closing em { color: #e8a57f; display: block; }
 .closing p { color: #d5cdbd; }
 .closing-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
-.contacts { display: grid; grid-template-columns: 7rem 1fr; gap: 0.8rem 1rem; margin: 2rem 0 0; padding-top: 1.4rem; border-top: 1px solid rgba(243, 237, 226, 0.3); }
+.contacts { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0.8rem 1rem; margin: 2rem 0 0; padding-top: 1.4rem; border-top: 1px solid rgba(243, 237, 226, 0.3); }
 .contacts dt { color: #b9b09f; font-size: 0.9rem; padding-top: 0.15rem; }
-.contacts dd { margin: 0; }
+.contacts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .contacts a { color: var(--paper); text-decoration: underline; text-decoration-color: #e8a57f; text-underline-offset: 0.25em; }
 .contacts a:hover { color: #e8a57f; }
 .contacts .proof { display: block; font-size: 0.9rem; color: #b9b09f; margin-top: 0.15rem; }
